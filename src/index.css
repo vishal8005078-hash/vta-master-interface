@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-vta-white text-vta-black overflow-hidden;
+    font-family: 'Inter', 'SF Pro', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-[20px] border border-white/20 shadow-sm;
+  }
+  
+  .text-signature {
+    @apply text-[8px] tracking-[0.5em] lowercase opacity-30;
+  }
+
+  .chromatic-pulse {
+    animation: chromatic-aberration 0.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  }
+
+  @keyframes chromatic-aberration {
+    0% {
+      text-shadow: 0 0 0 red, 0 0 0 blue;
+      transform: scale(1);
+    }
+    50% {
+      text-shadow: -2px 0 0 red, 2px 0 0 blue;
+      transform: scale(1.02);
+    }
+    100% {
+      text-shadow: 0 0 0 red, 0 0 0 blue;
+      transform: scale(1);
+    }
+  }
+}
