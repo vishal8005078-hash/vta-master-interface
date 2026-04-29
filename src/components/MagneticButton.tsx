@@ -30,7 +30,7 @@ const MagneticButton: React.FC<MagneticButtonProps> = ({ children, className = '
       animate={{ x: position.x, y: position.y }}
       transition={{ type: 'spring', stiffness: 150, damping: 15, mass: 0.1 }}
       className={`relative ${className}`}
-      {...props}
+      {...(props as any)}
     >
       {children}
     </motion.button>
